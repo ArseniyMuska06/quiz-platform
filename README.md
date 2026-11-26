@@ -77,6 +77,19 @@ docker compose --env-file .\server\.env up --build --watch
 - Після зміни файлів у `server/src/` Docker Compose синхронізує серверний код і перезапускає сервер.
 - Щоб зупинити застосунок, натисни **Ctrl+C**. Акаунти, тести й результати зберігаються в іменованому томі PostgreSQL. Параметр `-v` у команді `docker compose down -v` видаляє том разом із даними.
 
+## Демонстраційний тест «Основи JavaScript»
+
+У файлі `server/sql/006_seed_js001.sql` є готовий тест із трьома запитаннями. Щоб додати його, спочатку зареєструй у застосунку користувача з адресою `arsen@example.com`. За цією адресою скрипт знаходить автора.
+
+Поки застосунок працює, відкрий друге вікно PowerShell у корені проєкту та виконай:
+
+```powershell
+docker compose --env-file .\server\.env cp .\server\sql\006_seed_js001.sql db:/tmp/006_seed_js001.sql
+docker compose --env-file .\server\.env exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f /tmp/006_seed_js001.sql'
+```
+
+Онови головну сторінку. У каталозі з’явиться тест **«Основи JavaScript»**.
+
 ## Як перевіряються відповіді
 
 Під час проходження сервер надсилає текст запитань і варіанти відповіді. Поле `rightAnswer` залишається на сервері до завершення спроби.
